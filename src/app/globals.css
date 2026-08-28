@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0d0f;
+  --color-ink-soft: #15181c;
+  --color-ink-mute: #1d2126;
+  --color-ink-border: #262b31;
+  --color-shell: #f5f6f7;
+  --color-accent: #e53935;
+  --color-accent-deep: #c02b28;
+  --color-muted: #6b7280;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(11, 13, 15, 0.04), 0 10px 30px -18px rgba(11, 13, 15, 0.25);
+  --shadow-lift: 0 18px 45px -22px rgba(11, 13, 15, 0.45);
+  --shadow-accent: 0 12px 30px -14px rgba(229, 57, 53, 0.65);
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.15rem;
+
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.7rem;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@utility text-balance-premium {
+  text-wrap: balance;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-shell);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.1;
+    padding: 0.85rem 1.25rem;
+    transition:
+      background-color 0.2s var(--ease-premium),
+      color 0.2s var(--ease-premium),
+      border-color 0.2s var(--ease-premium),
+      transform 0.2s var(--ease-premium),
+      box-shadow 0.2s var(--ease-premium);
+    white-space: nowrap;
+  }
+
+  .btn-accent {
+    background-color: var(--color-accent);
+    color: #fff;
+    box-shadow: var(--shadow-accent);
+  }
+
+  .btn-accent:hover {
+    background-color: var(--color-accent-deep);
+    transform: translateY(-1px);
+  }
+
+  .btn-ink {
+    background-color: var(--color-ink);
+    color: #fff;
+  }
+
+  .btn-ink:hover {
+    background-color: var(--color-ink-soft);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    border: 1px solid var(--color-ink-border);
+    background-color: transparent;
+    color: var(--color-ink);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: #fff;
+  }
+
+  .btn-ghost-light {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  .btn-ghost-light:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+@layer components {
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* CSS-driven entrance for above-the-fold content so the hero paints without
+     waiting for JavaScript hydration. */
+  .animate-rise {
+    animation: riseIn 0.7s var(--ease-premium) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
